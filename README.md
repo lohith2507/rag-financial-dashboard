@@ -109,7 +109,7 @@ scripts/          DB readiness helper
 
 ## Testing
 
-From the repo root (the second line steps back out of `backend/`):
+Install the backend dev extras first (`pip install -e ".[dev]"` from `backend/`) so `pytest` is available. From the repo root (the second line steps back out of `backend/`):
 
 ```powershell
 cd backend && pytest
