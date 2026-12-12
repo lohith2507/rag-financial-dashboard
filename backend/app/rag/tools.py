@@ -27,6 +27,10 @@ def aggregate_spend(
     start: date | None = None,
     end: date | None = None,
 ) -> dict:
+    """Sum spending, excluding salary, with optional category and inclusive dates.
+
+    Returns the rounded total, the matching transaction count, and the filters used.
+    """
     stmt = select(
         func.coalesce(func.sum(Transaction.amount), 0.0),
         func.count(Transaction.id),
