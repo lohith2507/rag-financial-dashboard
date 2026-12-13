@@ -59,6 +59,11 @@ def list_transactions(
     end: date | None = None,
     limit: int = 20,
 ) -> list[dict]:
+    """List transactions newest first, capped at limit.
+
+    Optional category is an exact match, merchant is a case-insensitive
+    substring, and start/end dates are inclusive.
+    """
     stmt = select(Transaction).order_by(Transaction.date.desc()).limit(limit)
     if category:
         stmt = stmt.where(Transaction.category == category)
