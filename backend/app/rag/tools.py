@@ -79,6 +79,11 @@ def list_transactions(
 def get_anomalies(
     session, start: date | None = None, end: date | None = None
 ) -> list[dict]:
+    """Return transactions flagged as anomalies, oldest first.
+
+    Optional start and end dates are inclusive. Rows come back in the same
+    dict shape as txn_to_dict.
+    """
     stmt = (
         select(Transaction)
         .where(Transaction.is_anomaly.is_(True))
